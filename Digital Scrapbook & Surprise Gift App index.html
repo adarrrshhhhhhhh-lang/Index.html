@@ -1,0 +1,1746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Digital Scrapbook & Surprise Gift</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Handwritten/Marker + Clean Body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Patrick+Hand&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --stripe-blue: #cbe7f8;
+      --stripe-cream: #fcf7dc;
+      --accent-pink: #ff3b6b;
+      --accent-hotpink: #ff2a6d;
+      --accent-gold: #ffd43b;
+      --accent-blue: #2b7de9;
+      --ink-dark: #2a2438;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Quicksand', sans-serif;
+      color: var(--ink-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+      /* Pastel horizontal stripes matching the scrapbook aesthetic */
+      background: repeating-linear-gradient(
+        to bottom,
+        var(--stripe-blue) 0px,
+        var(--stripe-blue) 36px,
+        var(--stripe-cream) 36px,
+        var(--stripe-cream) 72px
+      );
+      position: relative;
+    }
+
+    /* Handwritten & Marker Typography Helpers */
+    .font-marker {
+      font-family: 'Patrick Hand', 'Caveat', cursive;
+      letter-spacing: 0.02em;
+    }
+
+    .font-script {
+      font-family: 'Caveat', cursive;
+    }
+
+    .font-bubble {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Floating decorative stars layer */
+    #star-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-star {
+      position: absolute;
+      opacity: 0.85;
+      animation: twinkle 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0% { transform: scale(0.9) rotate(-8deg); opacity: 0.7; }
+      100% { transform: scale(1.12) rotate(8deg); opacity: 1; }
+    }
+
+    /* Page transition animations */
+    .page-stage {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 4.5rem 1rem 5.5rem 1rem;
+    }
+
+    .page-card {
+      width: 100%;
+      max-width: 980px;
+      animation: pagePop 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes pagePop {
+      0% {
+        opacity: 0;
+        transform: translateY(16px) scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Cute >> and << Double Chevron Arrows */
+    .nav-chevron-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
+      user-select: none;
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(4px);
+      border: 2px solid rgba(255, 59, 107, 0.25);
+      border-radius: 9999px;
+      padding: 0.5rem 1rem;
+      box-shadow: 0 6px 16px rgba(255, 59, 107, 0.16);
+    }
+
+    .nav-chevron-btn:hover {
+      transform: scale(1.1);
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    .nav-chevron-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* Heartbeat animation for cover heart */
+    @keyframes gentleBeat {
+      0%, 100% { transform: scale(1) rotate(-2deg); }
+      50% { transform: scale(1.035) rotate(1deg); }
+    }
+
+    .heart-hero {
+      animation: gentleBeat 3.2s ease-in-out infinite;
+      filter: drop-shadow(0 14px 24px rgba(255, 42, 109, 0.28));
+    }
+
+    /* Scrapbook Center Spiral / Binding Effect */
+    .scrapbook-spread {
+      background: rgba(255, 253, 245, 0.92);
+      border: 3px solid #f3d6df;
+      border-radius: 1.5rem;
+      box-shadow:
+        0 18px 40px rgba(42, 36, 56, 0.12),
+        inset 0 0 0 6px rgba(255, 255, 255, 0.7);
+      position: relative;
+    }
+
+    @media (min-width: 768px) {
+      .scrapbook-spine::before {
+        content: "";
+        position: absolute;
+        top: 12px;
+        bottom: 12px;
+        left: 50%;
+        width: 24px;
+        transform: translateX(-50%);
+        background: linear-gradient(
+          to right,
+          rgba(0, 0, 0, 0.03),
+          rgba(0, 0, 0, 0.11) 50%,
+          rgba(0, 0, 0, 0.03)
+        );
+        border-radius: 999px;
+        pointer-events: none;
+        z-index: 5;
+      }
+    }
+
+    /* Decorative Scalloped / Zigzag Photo Frame */
+    .photo-frame-blue {
+      background: #8ecae6;
+      padding: 12px;
+      border-radius: 18px;
+      border: 3px dashed #ffffff;
+      box-shadow: 0 10px 20px rgba(43, 125, 233, 0.18);
+      transform: rotate(-2.5deg);
+      transition: transform 0.25s ease;
+    }
+
+    .photo-frame-pink {
+      background: #ff7597;
+      padding: 12px;
+      border-radius: 18px;
+      border: 3px dashed #ffffff;
+      box-shadow: 0 10px 20px rgba(255, 59, 107, 0.2);
+      transform: rotate(2.5deg);
+      transition: transform 0.25s ease;
+    }
+
+    .photo-frame-blue:hover,
+    .photo-frame-pink:hover {
+      transform: rotate(0deg) scale(1.03);
+    }
+
+    /* Interactive 3D-ish Gift Box Styling */
+    .gift-box-card {
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+    }
+
+    .gift-box-card:hover {
+      transform: translateY(-10px) scale(1.05);
+    }
+
+    .gift-box-card:active {
+      transform: scale(0.96);
+    }
+
+    /* Cinema Filmstrip Styling (Gift 1) */
+    .filmstrip-container {
+      background: #1f1d24;
+      border-radius: 14px;
+      padding: 14px 12px;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.25);
+      position: relative;
+      border-top: 4px solid #35323d;
+      border-bottom: 4px solid #35323d;
+    }
+
+    .film-sprockets {
+      height: 12px;
+      background-image: radial-gradient(circle, #fcf7dc 3.5px, transparent 4px);
+      background-size: 22px 12px;
+      background-repeat: repeat-x;
+      opacity: 0.9;
+    }
+
+    /* Lined Notebook Paper (Gift 2) */
+    .lined-paper {
+      background-color: #fffdf7;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 29px,
+        #b8d8f8 30px
+      );
+      line-height: 30px;
+      padding: 32px 24px 24px 28px;
+      border-radius: 14px;
+      box-shadow: 0 14px 30px rgba(42, 36, 56, 0.14);
+      position: relative;
+      border: 2px solid #f0e4d7;
+    }
+
+    .lined-paper::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 18px;
+      width: 2px;
+      background: rgba(255, 92, 124, 0.35);
+    }
+
+    /* Vinyl Record Spin Animation (Gift 4) */
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .vinyl-disc {
+      background:
+        radial-gradient(circle at center, #ff4d79 0%, #ff4d79 18%, #18181c 19%, #232329 22%, #141418 25%, #24242b 32%, #141418 40%, #24242b 48%, #141418 56%, #222228 65%, #111115 100%);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32);
+    }
+
+    .vinyl-spinning {
+      animation: spinVinyl 5s linear infinite;
+    }
+
+    /* Polaroid Frame */
+    .polaroid {
+      background: #ffffff;
+      padding: 12px 12px 30px 12px;
+      border-radius: 8px;
+      box-shadow: 0 12px 26px rgba(42, 36, 56, 0.16);
+      border: 1px solid #f1ece1;
+      transition: transform 0.25s ease;
+    }
+
+    .polaroid:hover {
+      transform: rotate(0deg) scale(1.05) !important;
+      z-index: 20;
+    }
+
+    /* Custom Scrollbar for Editor Modal */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #fdf6ec;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #ff8fab;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Decorative Star Scatter Background -->
+  <div id="star-canvas" aria-hidden="true"></div>
+
+  <!-- Top Floating Control Bar -->
+  <header class="fixed top-0 left-0 right-0 z-40 flex items-center justify-between px-4 py-3 pointer-events-none">
+    <!-- Page Progress Pill -->
+    <div class="pointer-events-auto flex items-center gap-2 bg-white/85 backdrop-blur-md px-3.5 py-1.5 rounded-full shadow-sm border border-pink-200">
+      <span class="text-pink-500 text-sm">♥</span>
+      <span id="page-indicator" class="text-xs sm:text-sm font-bold text-slate-700">Cover</span>
+    </div>
+
+    <!-- Action Buttons: Sound Toggle & Customize Modal -->
+    <div class="pointer-events-auto flex items-center gap-2">
+      <button
+        id="sound-toggle-btn"
+        onclick="toggleSound()"
+        title="Toggle cute sound effects"
+        class="bg-white/85 hover:bg-white backdrop-blur-md text-slate-700 px-3 py-1.5 rounded-full shadow-sm border border-pink-200 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition active:scale-95"
+      >
+        <span id="sound-icon">🔊</span>
+        <span class="hidden sm:inline">SFX</span>
+      </button>
+
+      <button
+        onclick="openEditor()"
+        class="bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white px-3.5 py-1.5 rounded-full shadow-md text-xs sm:text-sm font-bold flex items-center gap-1.5 transition transform hover:scale-105 active:scale-95"
+      >
+        <span>✏️</span>
+        <span>Customize</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Interactive Stage -->
+  <main id="app-stage" class="page-stage">
+    <!-- Dynamic View Injected Here -->
+  </main>
+
+  <!-- Bottom Persistent Navigation Bar -->
+  <footer id="bottom-nav" class="fixed bottom-0 left-0 right-0 z-30 flex items-center justify-between px-4 sm:px-8 py-3 pointer-events-none">
+    <div id="nav-left-slot" class="pointer-events-auto"></div>
+    <div id="nav-center-slot" class="pointer-events-auto"></div>
+    <div id="nav-right-slot" class="pointer-events-auto"></div>
+  </footer>
+
+  <!-- Toast Notification Banner (No alert() used anywhere) -->
+  <div
+    id="toast-banner"
+    class="fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-slate-900/90 text-white px-5 py-2.5 rounded-full shadow-xl text-sm font-semibold opacity-0 pointer-events-none transition-all duration-300"
+  >
+    Saved!
+  </div>
+
+  <!-- Customization Modal -->
+  <div
+    id="editor-modal"
+    class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-6"
+  >
+    <div class="bg-white w-full max-w-3xl max-h-[90vh] rounded-3xl shadow-2xl border-4 border-pink-200 flex flex-col overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 bg-gradient-to-r from-pink-50 to-amber-50 border-b border-pink-100 flex items-center justify-between">
+        <div>
+          <h2 class="font-bubble text-xl sm:text-2xl text-pink-600">Customize Your Scrapbook ✨</h2>
+          <p class="text-xs text-slate-500">Edit any title, message, or upload/paste your own photos. Saved automatically!</p>
+        </div>
+        <button
+          onclick="closeEditor()"
+          class="w-9 h-9 rounded-full bg-white hover:bg-pink-100 text-slate-600 font-bold flex items-center justify-center shadow-sm transition"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Modal Body (Scrollable Form) -->
+      <div id="editor-form-body" class="p-5 sm:p-6 overflow-y-auto space-y-6 text-sm">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+        <button
+          onclick="resetToDefaultData()"
+          class="px-4 py-2 rounded-xl text-xs font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition"
+        >
+          ↺ Reset Defaults
+        </button>
+
+        <div class="flex items-center gap-2">
+          <button
+            onclick="closeEditor()"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 bg-white hover:bg-slate-100 border border-slate-200 transition"
+          >
+            Cancel
+          </button>
+          <button
+            onclick="saveEditorChanges()"
+            class="px-5 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 shadow-md transition"
+          >
+            Save & Preview ♥
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. DEFAULT DATA & LOCALSTORAGE STATE MANAGEMENT
+     * =========================================================================
+     */
+    const STORAGE_KEY = 'digital_scrapbook_gift_v1';
+
+    // Clean, reliable SVG/Data-URI & Unsplash fallback generator so images never break
+    function makeScrapbookIllustration(label, bg1, bg2, emoji) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 500 500">
+          <defs>
+            <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${bg1}"/>
+              <stop offset="100%" stop-color="${bg2}"/>
+            </linearGradient>
+          </defs>
+          <rect width="500" height="500" fill="url(#g)" rx="24"/>
+          <circle cx="95" cy="95" r="28" fill="rgba(255,255,255,0.35)"/>
+          <circle cx="410" cy="395" r="42" fill="rgba(255,255,255,0.3)"/>
+          <text x="250" y="235" font-size="110" text-anchor="middle" dominant-baseline="middle">${emoji}</text>
+          <text x="250" y="345" font-family="sans-serif" font-weight="700" font-size="26" fill="#2a2438" text-anchor="middle">${label}</text>
+        </svg>
+      `;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.trim());
+    }
+
+    const DEFAULT_DATA = {
+      coverTitleTop: "happy",
+      coverTitleMid: "special",
+      coverTitleBot: "day!",
+
+      spreadTitle: "my fav\nhuman ♡",
+      spreadPhoto1: makeScrapbookIllustration("Our Silly Selfie", "#ffd6e0", "#ffe5ec", "🧸"),
+      spreadPhoto2: makeScrapbookIllustration("Cozy Together", "#cce3de", "#eaf4f4", "🥰"),
+
+      hubTitle: "select any gift",
+
+      // Gift 1: Filmstrip Memories
+      gift1Header: "i love you.",
+      gift1Note: "i was thinking\nabout how much\ni adore you ♡",
+      gift1Photos: [
+        makeScrapbookIllustration("Memory #1", "#ffccd5", "#fff0f3", "📸"),
+        makeScrapbookIllustration("Late Night Laughs", "#bde0fe", "#e2f1ff", "✨"),
+        makeScrapbookIllustration("Coffee Dates", "#fde4cf", "#fff5eb", "☕"),
+        makeScrapbookIllustration("Forever Mood", "#e2ece9", "#f0efeb", "💖")
+      ],
+
+      // Gift 2: Love Letter
+      gift2LeftTitle: "My\npretty\nperson <3",
+      gift2LetterHeader: "To my favourite person, ♥",
+      gift2LetterBody:
+        "Happy Special Day to the person who somehow makes my ordinary days feel a little more magical. You're honestly the best—not because you're perfect, but because you're you.\n\nThe way you care, make me laugh, put up with my nonsense, and make me feel loved means more to me than I can ever properly explain.\n\nI hope you always know how much you mean to me. I'm so lucky to call you mine, and if I had to choose all over again, I'd still choose you.\n\nI love you. Always.",
+
+      // Gift 3: Reasons Why
+      gift3Title: "Reasons why i love you",
+      gift3Photo: makeScrapbookIllustration("Always Smiling", "#ffd6a5", "#fdffb6", "🌻"),
+      gift3Reasons: [
+        "you are so special",
+        "you are endlessly kind & loving",
+        "you always work hard",
+        "you look adorable every single day",
+        "you always make me smile",
+        "you are my safe place",
+        "everything about YOU will always be my fav thing"
+      ],
+
+      // Gift 4: Songs That Remind Me of You
+      gift4Title: "songs that remind me of you",
+      gift4Songs: [
+        {
+          title: "Golden Hour Melody",
+          artist: "Our Late Night Drive",
+          photo: makeScrapbookIllustration("Track 01", "#ffadad", "#ffd6a5", "🎶"),
+          notes: [523.25, 659.25, 783.99, 1046.50]
+        },
+        {
+          title: "Butterflies & Daydreams",
+          artist: "First Date Vibes",
+          photo: makeScrapbookIllustration("Track 02", "#caffbf", "#9bf6ff", "🦋"),
+          notes: [587.33, 739.99, 880.00, 1174.66]
+        },
+        {
+          title: "Rainy Window Acoustic",
+          artist: "Cozy Sunday",
+          photo: makeScrapbookIllustration("Track 03", "#a0c4ff", "#bdb2ff", "🌧️"),
+          notes: [493.88, 622.25, 739.99, 987.77]
+        },
+        {
+          title: "Forever & Always",
+          artist: "My Fav Song",
+          photo: makeScrapbookIllustration("Track 04", "#ffc6ff", "#fffffc", "💫"),
+          notes: [523.25, 587.33, 659.25, 783.99]
+        }
+      ],
+
+      // Extra Scrapbook Pages
+      favPersonTitle: "MY FAV PERSON",
+      favPersonPhoto: makeScrapbookIllustration("You & Me ♡", "#ff8fab", "#ffc2d1", "💑"),
+
+      polaroidTitle: "only if i could go back again",
+      polaroidPhotos: [
+        {
+          img: makeScrapbookIllustration("That Day", "#fde2e4", "#fad2e1", "🌸"),
+          caption: "best day ever"
+        },
+        {
+          img: makeScrapbookIllustration("Pure Joy", "#e2ece9", "#cddafd", "✨"),
+          caption: "my whole heart"
+        },
+        {
+          img: makeScrapbookIllustration("Sweetest Memory", "#fff1e6", "#fde4cf", "🍓"),
+          caption: "never forgetting this"
+        }
+      ],
+
+      reminderTitle: "REMINDER :",
+      reminderMessage: "I love you\nalways & forever"
+    };
+
+    let appData = loadAppData();
+
+    function loadAppData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_DATA);
+        const parsed = JSON.parse(raw);
+        return { ...structuredClone(DEFAULT_DATA), ...parsed };
+      } catch (e) {
+        console.warn("Could not read localStorage, using defaults:", e);
+        return structuredClone(DEFAULT_DATA);
+      }
+    }
+
+    function persistAppData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      } catch (e) {
+        showToast("Storage full (try smaller images or URLs)");
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 2. WEB AUDIO SYNTHESIZER (CUTE CLICKS & VINYL MELODY PREVIEW)
+     * =========================================================================
+     */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playPopSound(freq = 620) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.35, ctx.currentTime + 0.09);
+
+        gain.gain.setValueAtTime(0.12, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.11);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.12);
+      } catch (e) {}
+    }
+
+    function playSongArpeggio(notes = [523.25, 659.25, 783.99, 1046.50]) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        notes.forEach((note, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const start = ctx.currentTime + idx * 0.16;
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(note, start);
+
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.linearRampToValueAtTime(0.14, start + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.45);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.48);
+        });
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+      if (soundEnabled) playPopSound(740);
+      showToast(soundEnabled ? 'Sound effects ON' : 'Sound effects OFF');
+    }
+
+    /**
+     * =========================================================================
+     * 3. DECORATIVE STAR BACKGROUND GENERATOR
+     * =========================================================================
+     */
+    function renderBackgroundStars() {
+      const container = document.getElementById('star-canvas');
+      const colors = ['#ff4d79', '#3b82f6', '#facc15', '#fb7185', '#38bdf8'];
+      const starPositions = [
+        { top: '6%', left: '8%', size: 18 },
+        { top: '12%', left: '28%', size: 14 },
+        { top: '9%', left: '54%', size: 20 },
+        { top: '7%', left: '82%', size: 16 },
+        { top: '22%', left: '15%', size: 15 },
+        { top: '26%', left: '91%', size: 19 },
+        { top: '38%', left: '5%', size: 20 },
+        { top: '44%', left: '76%', size: 14 },
+        { top: '56%', left: '19%', size: 16 },
+        { top: '61%', left: '93%', size: 18 },
+        { top: '72%', left: '9%', size: 15 },
+        { top: '78%', left: '68%', size: 20 },
+        { top: '85%', left: '34%', size: 16 },
+        { top: '89%', left: '86%', size: 18 },
+        { top: '92%', left: '14%', size: 14 }
+      ];
+
+      container.innerHTML = starPositions
+        .map((pos, i) => {
+          const color = colors[i % colors.length];
+          const delay = (i * 0.35).toFixed(2);
+          return `
+            <svg
+              class="bg-star"
+              style="top:${pos.top}; left:${pos.left}; width:${pos.size}px; height:${pos.size}px; animation-delay:${delay}s;"
+              viewBox="0 0 24 24"
+              fill="${color}"
+            >
+              <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+            </svg>
+          `;
+        })
+        .join('');
+    }
+
+    /**
+     * =========================================================================
+     * 4. NAVIGATION & PAGE ROUTING ENGINE
+     * =========================================================================
+     * Views:
+     * - 'cover'      : Intro Big Pink Heart Cover
+     * - 'spread'     : Two-Page Scrapbook Spread
+     * - 'hub'        : Select Any Gift (4 Gift Boxes)
+     * - 'gift1'      : Filmstrip Photo Memories
+     * - 'gift2'      : Love Letter Lined Paper
+     * - 'gift3'      : Reasons Why I Love You
+     * - 'gift4'      : Songs That Remind Me of You (Vinyl Record)
+     * - 'favperson'  : MY FAV PERSON (Heart Cutout)
+     * - 'polaroids'  : Only If I Could Go Back Again
+     * - 'reminder'   : Final Reminder Card + Replay
+     */
+    let currentView = 'cover';
+    let activeTrackIndex = -1;
+    let openedGifts = new Set();
+
+    const VIEW_LABELS = {
+      cover: '1 / 6 • Cover',
+      spread: '2 / 6 • Scrapbook',
+      hub: '3 / 6 • Gift Box Hub',
+      gift1: 'Gift #1 • Filmstrip',
+      gift2: 'Gift #2 • Love Letter',
+      gift3: 'Gift #3 • Reasons Why',
+      gift4: 'Gift #4 • Our Playlist',
+      favperson: '4 / 6 • Fav Person',
+      polaroids: '5 / 6 • Memories',
+      reminder: '6 / 6 • Reminder'
+    };
+
+    function goToView(viewName) {
+      playPopSound(viewName === 'hub' ? 720 : 580);
+      currentView = viewName;
+      activeTrackIndex = -1;
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Double Chevron SVG Icons (<< and >>)
+    function doubleArrowSVG(direction = 'right', color = '#ff2a6d') {
+      const rotate = direction === 'left' ? 'rotate(180 24 16)' : '';
+      return `
+        <svg width="36" height="24" viewBox="0 0 48 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g transform="${rotate}">
+            <path d="M6 5L19 16L6 27V5Z" fill="${color}" stroke="${color}" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M24 5L37 16L24 27V5Z" fill="${color}" stroke="${color}" stroke-width="2" stroke-linejoin="round"/>
+          </g>
+        </svg>
+      `;
+    }
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function nl2br(str) {
+      return escapeHTML(str).replace(/\n/g, '<br/>');
+    }
+
+    function renderCurrentView() {
+      const stage = document.getElementById('app-stage');
+      const indicator = document.getElementById('page-indicator');
+      const leftSlot = document.getElementById('nav-left-slot');
+      const centerSlot = document.getElementById('nav-center-slot');
+      const rightSlot = document.getElementById('nav-right-slot');
+
+      indicator.textContent = VIEW_LABELS[currentView] || 'Scrapbook';
+      leftSlot.innerHTML = '';
+      centerSlot.innerHTML = '';
+      rightSlot.innerHTML = '';
+
+      // -----------------------------------------------------------------------
+      // VIEW 1: COVER SCREEN (Big Pink Heart + Sparkles + >>)
+      // -----------------------------------------------------------------------
+      if (currentView === 'cover') {
+        stage.innerHTML = `
+          <div class="page-card flex flex-col items-center justify-center text-center">
+            <div class="relative w-full max-w-[440px] aspect-square flex items-center justify-center heart-hero">
+              <!-- Giant Hand-Drawn Style Pink Heart SVG -->
+              <svg viewBox="0 0 400 370" class="w-full h-full overflow-visible">
+                <path
+                  d="M200 345 C185 330, 35 225, 35 120 C35 55, 88 20, 140 20 C172 20, 192 38, 200 58 C208 38, 228 20, 260 20 C312 20, 365 55, 365 120 C365 225, 215 330, 200 345 Z"
+                  fill="#ff3b6b"
+                  stroke="#ff1e56"
+                  stroke-width="6"
+                />
+                <!-- Top-Right 4-Point Yellow Sparkle -->
+                <path
+                  d="M335 18 L345 48 L375 58 L345 68 L335 98 L325 68 L295 58 L325 48 Z"
+                  fill="#ffd43b"
+                  stroke="#f59f00"
+                  stroke-width="3"
+                  stroke-linejoin="round"
+                />
+                <!-- Bottom-Left 4-Point Yellow Sparkle -->
+                <path
+                  d="M72 215 L81 242 L108 251 L81 260 L72 287 L63 260 L36 251 L63 242 Z"
+                  fill="#ffd43b"
+                  stroke="#f59f00"
+                  stroke-width="3"
+                  stroke-linejoin="round"
+                />
+              </svg>
+
+              <!-- Handwritten White Text Inside Heart -->
+              <div class="absolute inset-0 flex flex-col items-center justify-center px-10 pt-2 select-none">
+                <span class="font-marker text-white text-4xl sm:text-5xl leading-none drop-shadow">
+                  ${escapeHTML(appData.coverTitleTop)}
+                </span>
+                <span class="font-marker text-white text-5xl sm:text-6xl leading-tight drop-shadow -rotate-2 my-1">
+                  ${escapeHTML(appData.coverTitleMid)}
+                </span>
+                <span class="font-marker text-white text-4xl sm:text-5xl leading-none drop-shadow">
+                  ${escapeHTML(appData.coverTitleBot)}
+                </span>
+              </div>
+            </div>
+
+            <button
+              onclick="goToView('spread')"
+              class="mt-4 bg-white/90 hover:bg-white text-pink-600 font-bubble text-base sm:text-lg px-6 py-2.5 rounded-full shadow-md border-2 border-pink-200 flex items-center gap-2 transition transform hover:scale-105 active:scale-95"
+            >
+              <span>Open Scrapbook</span>
+              <span>💌</span>
+            </button>
+          </div>
+        `;
+
+        rightSlot.innerHTML = `
+          <button onclick="goToView('spread')" aria-label="Next page" class="nav-chevron-btn">
+            ${doubleArrowSVG('right')}
+          </button>
+        `;
+      }
+
+      // -----------------------------------------------------------------------
+      // VIEW 2: TWO-PAGE SCRAPBOOK SPREAD
+      // -----------------------------------------------------------------------
+      else if (currentView === 'spread') {
+        stage.innerHTML = `
+          <div class="page-card scrapbook-spread scrapbook-spine p-5 sm:p-8 md:p-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
+              <!-- Left Page: Two Framed Photos with Cute Stickers -->
+              <div class="grid grid-cols-2 gap-4 sm:gap-5 items-center relative">
+                <div class="photo-frame-blue relative">
+                  <img
+                    src="${escapeHTML(appData.spreadPhoto1)}"
+                    alt="Scrapbook Photo 1"
+                    onerror="this.src='${makeScrapbookIllustration('Photo 1', '#ffd6e0', '#ffe5ec', '🧸')}'"
+                    class="w-full aspect-[3/4] object-cover rounded-xl bg-white"
+                  />
+                  <!-- Pink Star Sticker -->
+                  <svg class="w-8 h-8 absolute -bottom-3 -left-3 drop-shadow" viewBox="0 0 24 24" fill="#ff3b6b">
+                    <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+                  </svg>
+                </div>
+
+                <div class="photo-frame-pink relative mt-4 sm:mt-6">
+                  <img
+                    src="${escapeHTML(appData.spreadPhoto2)}"
+                    alt="Scrapbook Photo 2"
+                    onerror="this.src='${makeScrapbookIllustration('Photo 2', '#cce3de', '#eaf4f4', '🥰')}'"
+                    class="w-full aspect-[3/4] object-cover rounded-xl bg-white"
+                  />
+                  <!-- Blue Star Sticker -->
+                  <svg class="w-7 h-7 absolute -top-3 -right-3 drop-shadow" viewBox="0 0 24 24" fill="#3b82f6">
+                    <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Right Page: Big Handwritten Text + Flower Bouquet Doodle -->
+              <div class="flex flex-col items-center md:items-start justify-center text-center md:text-left relative px-2">
+                <h2 class="font-marker text-5xl sm:text-6xl md:text-7xl text-rose-500 leading-tight drop-shadow-sm">
+                  ${nl2br(appData.spreadTitle)}
+                </h2>
+
+                <p class="mt-3 text-slate-600 font-semibold text-sm sm:text-base max-w-sm">
+                  Every little moment with you feels like my favorite page in a storybook.
+                </p>
+
+                <!-- Cute Hand-Drawn Bouquet & Sparkles SVG -->
+                <div class="mt-5 flex items-center gap-3">
+                  <svg width="86" height="86" viewBox="0 0 100 100" fill="none">
+                    <!-- Paper Cone -->
+                    <path d="M35 55 L50 92 L65 55 Z" fill="#f8edeb" stroke="#d4a373" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M44 74 L56 74" stroke="#ff4d79" stroke-width="3" stroke-linecap="round"/>
+                    <!-- Flowers -->
+                    <circle cx="38" cy="42" r="11" fill="#ff7597"/>
+                    <circle cx="38" cy="42" r="4" fill="#ffd43b"/>
+                    <circle cx="62" cy="42" r="11" fill="#ff4d79"/>
+                    <circle cx="62" cy="42" r="4" fill="#ffd43b"/>
+                    <circle cx="50" cy="30" r="12" fill="#ffccd5"/>
+                    <circle cx="50" cy="30" r="4.5" fill="#f59f00"/>
+                    <!-- Leaves -->
+                    <ellipse cx="26" cy="48" rx="7" ry="4" transform="rotate(-30 26 48)" fill="#80ed99"/>
+                    <ellipse cx="74" cy="48" rx="7" ry="4" transform="rotate(30 74 48)" fill="#80ed99"/>
+                  </svg>
+                  <span class="font-script text-2xl sm:text-3xl text-pink-500 -rotate-3">
+                    made with lots of love!
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        leftSlot.innerHTML = `
+          <button onclick="goToView('cover')" aria-label="Previous page" class="nav-chevron-btn">
+            ${doubleArrowSVG('left')}
+          </button>
+        `;
+        rightSlot.innerHTML = `
+          <button onclick="goToView('hub')" aria-label="Next page" class="nav-chevron-btn">
+            ${doubleArrowSVG('right')}
+          </button>
+        `;
+      }
+
+      // -----------------------------------------------------------------------
+      // VIEW 3: "SELECT ANY GIFT" HUB SCREEN (4 Interactive Gift Boxes)
+      // -----------------------------------------------------------------------
+      else if (currentView === 'hub') {
+        const gifts = [
+          { id: 'gift1', label: 'Gift #1', sub: 'Memories', color: 'pink', offset: 'md:-mt-4' },
+          { id: 'gift2', label: 'Gift #2', sub: 'Love Letter', color: 'blue', offset: 'md:mt-8' },
+          { id: 'gift3', label: 'Gift #3', sub: 'Reasons Why', color: 'pink', offset: 'md:-mt-2' },
+          { id: 'gift4', label: 'Gift #4', sub: 'Our Songs', color: 'blue', offset: 'md:mt-6' }
+        ];
+
+        stage.innerHTML = `
+          <div class="page-card flex flex-col items-center text-center">
+            <!-- Handwritten Title with Decorative Swirl -->
+            <div class="relative inline-block mb-6 sm:mb-10">
+              <h1 class="font-marker text-4xl sm:text-6xl text-rose-500 drop-shadow-sm">
+                ${escapeHTML(appData.hubTitle)}
+              </h1>
+              <div class="h-1.5 w-3/4 mx-auto bg-rose-400/70 rounded-full mt-1"></div>
+              <p class="text-xs sm:text-sm font-bold text-slate-600 mt-2">
+                Tap any gift box to unwrap your surprise 🎁
+              </p>
+            </div>
+
+            <!-- 4 Interactive Gift Boxes Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 w-full max-w-4xl px-2">
+              ${gifts
+                .map((g) => {
+                  const isPink = g.color === 'pink';
+                  const boxMain = isPink ? '#e63956' : '#1d4ed8';
+                  const boxDark = isPink ? '#be123c' : '#1e3a8a';
+                  const lidColor = isPink ? '#fb7185' : '#3b82f6';
+                  const ribbon = isPink ? '#fff1f2' : '#eff6ff';
+                  const isOpened = openedGifts.has(g.id);
+
+                  return `
+                    <button
+                      onclick="openGift('${g.id}')"
+                      class="gift-box-card ${g.offset} flex flex-col items-center focus:outline-none group"
+                    >
+                      <div class="relative w-32 h-32 sm:w-40 sm:h-40 flex items-center justify-center">
+                        <!-- Gift Box SVG -->
+                        <svg viewBox="0 0 160 160" class="w-full h-full drop-shadow-xl">
+                          <!-- Ribbon Bow Loops -->
+                          <path d="M80 42 C55 15, 32 32, 55 46 Z" fill="${ribbon}" stroke="#cbd5e1" stroke-width="2"/>
+                          <path d="M80 42 C105 15, 128 32, 105 46 Z" fill="${ribbon}" stroke="#cbd5e1" stroke-width="2"/>
+                          <!-- Box Base -->
+                          <rect x="28" y="62" width="104" height="82" rx="8" fill="${boxMain}"/>
+                          <rect x="80" y="62" width="52" height="82" rx="4" fill="${boxDark}" opacity="0.28"/>
+                          <!-- Vertical Ribbon on Base -->
+                          <rect x="70" y="62" width="20" height="82" fill="${ribbon}"/>
+                          <!-- Box Lid -->
+                          <rect x="20" y="42" width="120" height="24" rx="6" fill="${lidColor}"/>
+                          <!-- Vertical Ribbon on Lid -->
+                          <rect x="70" y="42" width="20" height="24" fill="${ribbon}"/>
+                          <!-- Center Bow Knot -->
+                          <circle cx="80" cy="42" r="8" fill="${ribbon}" stroke="#cbd5e1" stroke-width="2"/>
+                        </svg>
+
+                        ${
+                          isOpened
+                            ? `<span class="absolute top-1 right-2 bg-amber-300 text-slate-900 text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow">Opened ✓</span>`
+                            : `<span class="absolute top-1 right-2 bg-white text-pink-600 text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow animate-bounce">Tap!</span>`
+                        }
+                      </div>
+
+                      <span class="mt-2 font-bubble text-base sm:text-lg text-slate-800 group-hover:text-pink-600 transition">
+                        ${g.label}
+                      </span>
+                      <span class="text-xs font-semibold text-slate-500">
+                        ${g.sub}
+                      </span>
+                    </button>
+                  `;
+                })
+                .join('')}
+            </div>
+          </div>
+        `;
+
+        leftSlot.innerHTML = `
+          <button onclick="goToView('spread')" aria-label="Previous page" class="nav-chevron-btn">
+            ${doubleArrowSVG('left')}
+          </button>
+        `;
+        rightSlot.innerHTML = `
+          <button onclick="goToView('favperson')" aria-label="Continue forward" class="nav-chevron-btn flex items-center gap-1.5">
+            <span class="text-xs font-bold text-pink-600 hidden sm:inline">More Pages</span>
+            ${doubleArrowSVG('right')}
+          </button>
+        `;
+      }
+
+      // -----------------------------------------------------------------------
+      // GIFT 1: FILMSTRIP PHOTO MEMORIES ("i love you.")
+      // -----------------------------------------------------------------------
+      else if (currentView === 'gift1') {
+        stage.innerHTML = `
+          <div class="page-card flex flex-col items-center">
+            <!-- Header Row -->
+            <div class="w-full flex items-center justify-between mb-4 px-2">
+              <h2 class="font-marker text-4xl sm:text-5xl text-rose-500 -rotate-2">
+                ${escapeHTML(appData.gift1Header)}
+              </h2>
+              <button
+                onclick="goToView('hub')"
+                class="bg-white/90 hover:bg-white text-pink-600 font-bold text-xs sm:text-sm px-4 py-2 rounded-full shadow border border-pink-200 transition"
+              >
+                ← Back to Gifts
+              </button>
+            </div>
+
+            <!-- Horizontal Cinema Filmstrip -->
+            <div class="filmstrip-container w-full -rotate-1">
+              <div class="film-sprockets mb-2"></div>
+              <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 px-1">
+                ${appData.gift1Photos
+                  .map(
+                    (src, idx) => `
+                    <div class="bg-white p-1.5 rounded-lg overflow-hidden shadow-inner">
+                      <img
+                        src="${escapeHTML(src)}"
+                        alt="Memory ${idx + 1}"
+                        onerror="this.src='${makeScrapbookIllustration('Memory #' + (idx + 1), '#ffccd5', '#fff0f3', '📸')}'"
+                        class="w-full aspect-[4/3] object-cover rounded"
+                      />
+                    </div>
+                  `
+                  )
+                  .join('')}
+              </div>
+              <div class="film-sprockets mt-2"></div>
+            </div>
+
+            <!-- Bottom Handwritten Note + Heart Sticker -->
+            <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-4 text-center sm:text-left">
+              <p class="font-marker text-2xl sm:text-3xl text-slate-700 leading-snug">
+                ${nl2br(appData.gift1Note)}
+              </p>
+              <div class="bg-rose-500 text-white font-marker text-lg px-5 py-3 rounded-full shadow-lg rotate-6 border-2 border-white">
+                forever & always ♥
+              </div>
+            </div>
+          </div>
+        `;
+
+        leftSlot.innerHTML = `
+          <button onclick="goToView('hub')" class="nav-chevron-btn flex items-center gap-1.5">
+            ${doubleArrowSVG('left')}
+            <span class="text-xs font-bold text-pink-600">All Gifts</span>
+          </button>
+        `;
+        rightSlot.innerHTML = `
+          <button onclick="openGift('gift2')" class="nav-chevron-btn flex items-center gap-1.5">
+            <span class="text-xs font-bold text-pink-600">Next Gift</span>
+            ${doubleArrowSVG('right')}
+          </button>
+        `;
+      }
+
+      // -----------------------------------------------------------------------
+      // GIFT 2: TWO-COLUMN LOVE LETTER ON LINED PAPER
+      // -----------------------------------------------------------------------
+      else if (currentView === 'gift2') {
+        stage.innerHTML = `
+          <div class="page-card grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center">
+            <!-- Left Bold Handwritten Title -->
+            <div class="md:col-span-5 flex flex-col items-center md:items-start text-center md:text-left px-2">
+              <h2 class="font-marker text-5xl sm:text-6xl md:text-7xl text-rose-500 leading-none drop-shadow-sm">
+                ${nl2br(appData.gift2LeftTitle)}
+              </h2>
+              <button
+                onclick="goToView('hub')"
+                class="mt-6 bg-white/90 hover:bg-white text-pink-600 font-bold text-xs sm:text-sm px-4 py-2 rounded-full shadow border border-pink-200 transition"
+              >
+                ← Back to Gifts
+              </button>
+            </div>
+
+            <!-- Right Lined Notebook Letter with Red Pushpin -->
+            <div class="md:col-span-7 relative">
+              <!-- Red Pushpin SVG -->
+              <div class="w-8 h-8 rounded-full bg-rose-600 border-4 border-rose-300 shadow-md mx-auto -mb-4 relative z-10"></div>
+              <div class="lined-paper">
+                <p class="font-bold text-slate-800 text-base sm:text-lg mb-2">
+                  ${escapeHTML(appData.gift2LetterHeader)}
+                </p>
+                <div class="text-slate-700 text-sm sm:text-base font-medium whitespace-pre-line">
+                  ${escapeHTML(appData.gift2LetterBody)}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        leftSlot.innerHTML = `
+          <button onclick="goToView('hub')" class="nav-chevron-btn flex items-center gap-1.5">
+            ${doubleArrowSVG('left')}
+            <span class="text-xs font-bold text-pink-600">All Gifts</span>
+          </button>
+        `;
+        rightSlot.innerHTML = `
+          <button onclick="openGift('gift3')" class="nav-chevron-btn flex items-center gap-1.5">
+            <span class="text-xs font-bold text-pink-600">Next Gift</span>
+            ${doubleArrowSVG('right')}
+          </button>
+        `;
+      }
+
+      // -----------------------------------------------------------------------
+      // GIFT 3: REASONS WHY I LOVE YOU
+      // -----------------------------------------------------------------------
+      else if (currentView === 'gift3') {
+        stage.innerHTML = `
+          <div class="page-card scrapbook-spread p-6 sm:p-10">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center">
+              <!-- Left Framed Photo -->
+              <div class="md:col-span-5 flex flex-col items-center">
+                <div class="photo-frame-pink w-full max-w-[280px]">
+                  <img
+                    src="${escapeHTML(appData.gift3Photo)}"
+                    alt="Reasons Photo"
+                    onerror="this.src='${makeScrapbookIllustration('Always Smiling', '#ffd6a5', '#fdffb6', '🌻')}'"
+                    class="w-full aspect-square object-cover rounded-xl bg-white"
+                  />
+                </div>
+                <button
+                  onclick="goToView('hub')"
+                  class="mt-5 bg-pink-50 hover:bg-pink-100 text-pink-600 font-bold text-xs sm:text-sm px-4 py-2 rounded-full border border-pink-200 transition"
+                >
+                  ← Back to Gifts
+                </button>
+              </div>
+
+              <!-- Right Reasons List -->
+              <div class="md:col-span-7">
+                <h2 class="font-marker text-4xl sm:text-5xl text-rose-500 mb-4">
+                  ${escapeHTML(appData.gift3Title)}
+                </h2>
+                <ul class="space-y-2.5 text-slate-700 font-semibold text-sm sm:text-base">
+                  ${appData.gift3Reasons
+                    .map(
+                      (reason) => `
+                      <li class="flex items-start gap-2.5 bg-white/80 px-3.5 py-2 rounded-xl border border-pink-100 shadow-xs">
+                        <span class="text-rose-500 font-bold">♥</span>
+                        <span>${escapeHTML(reason)}</span>
+                      </li>
+                    `
+                    )
+                    .join('')}
+                </ul>
+              </div>
+            </div>
+          </div>
+        `;
+
+        leftSlot.innerHTML = `
+          <button onclick="goToView('hub')" class="nav-chevron-btn flex items-center gap-1.5">
+            ${doubleArrowSVG('left')}
+            <span class="text-xs font-bold text-pink-600">All Gifts</span>
+          </button>
+        `;
+        rightSlot.innerHTML = `
+          <button onclick="openGift('gift4')" class="nav-chevron-btn flex items-center gap-1.5">
+            <span class="text-xs font-bold text-pink-600">Next Gift</span>
+            ${doubleArrowSVG('right')}
+          </button>
+        `;
+      }
+
+      // -----------------------------------------------------------------------
+      // GIFT 4: SONGS THAT REMIND ME OF YOU (Vinyl Record + 4 Numbered Cards)
+      // -----------------------------------------------------------------------
+      else if (currentView === 'gift4') {
+        stage.innerHTML = `
+          <div class="page-card flex flex-col items-center">
+            <div class="w-full flex flex-wrap items-center justify-between gap-2 mb-4 px-2">
+              <h2 class="font-marker text-3xl sm:text-5xl text-rose-500">
+                ${escapeHTML(appData.gift4Title)}
+              </h2>
+              <button
+                onclick="goToView('hub')"
+                class="bg-white/90 hover:bg-white text-pink-600 font-bold text-xs sm:text-sm px-4 py-2 rounded-full shadow border border-pink-200 transition"
+              >
+                ← Back to Gifts
+              </button>
+            </div>
+
+            <!-- Vinyl Record & 4 Track Cards Layout -->
+            <div class="relative w-full max-w-4xl py-4 flex flex-col items-center">
+              <!-- Central Vinyl Record Graphic -->
+              <div
+                id="vinyl-record-el"
+                class="vinyl-disc ${activeTrackIndex !== -1 ? 'vinyl-spinning' : ''} w-48 h-48 sm:w-64 sm:h-64 rounded-full flex items-center justify-center mb-6 md:mb-0 md:absolute md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 z-0"
+              >
+                <div class="w-6 h-6 rounded-full bg-amber-100 border-2 border-slate-800"></div>
+              </div>
+
+              <!-- 4 Track Cards Around the Vinyl -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 md:gap-x-64 md:gap-y-10 w-full relative z-10">
+                ${appData.gift4Songs
+                  .map((song, idx) => {
+                    const isPlaying = activeTrackIndex === idx;
+                    return `
+                      <div
+                        onclick="playTrack(${idx})"
+                        class="cursor-pointer bg-white/95 backdrop-blur-sm p-3 rounded-2xl border-3 ${
+                          isPlaying ? 'border-rose-500 ring-4 ring-rose-200' : 'border-pink-300'
+                        } shadow-lg flex items-center gap-3.5 transition transform hover:scale-103 active:scale-98"
+                      >
+                        <div class="relative w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-xl overflow-hidden bg-pink-100">
+                          <img
+                            src="${escapeHTML(song.photo)}"
+                            alt="${escapeHTML(song.title)}"
+                            onerror="this.src='${makeScrapbookIllustration('Track 0' + (idx + 1), '#ffadad', '#ffd6a5', '🎶')}'"
+                            class="w-full h-full object-cover"
+                          />
+                          <!-- Play Circle Overlay -->
+                          <div class="absolute inset-0 bg-black/20 flex items-center justify-center">
+                            <span class="w-9 h-9 rounded-full bg-pink-500/95 text-white flex items-center justify-center shadow text-sm font-bold">
+                              ${isPlaying ? '❚❚' : '▶'}
+                            </span>
+                          </div>
+                        </div>
+
+                        <div class="text-left min-w-0 flex-1">
+                          <span class="font-marker text-xl text-rose-500 font-bold">
+                            ${idx + 1}.
+                          </span>
+                          <h3 class="font-bubble text-base sm:text-lg text-slate-800 truncate">
+                            ${escapeHTML(song.title)}
+                          </h3>
+                          <p class="text-xs font-semibold text-slate-500 truncate">
+                            ${escapeHTML(song.artist)}
+                          </p>
+                          <span class="inline-block mt-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full ${
+                            isPlaying ? 'bg-rose-500 text-white' : 'bg-pink-50 text-pink-600'
+                          }">
+                            ${isPlaying ? '♪ Playing chime...' : 'Tap to preview ♪'}
+                          </span>
+                        </div>
+                      </div>
+                    `;
+                  })
+                  .join('')}
+              </div>
+            </div>
+          </div>
+        `;
+
+        leftSlot.innerHTML = `
+          <button onclick="goToView('hub')" class="nav-chevron-btn flex items-center gap-1.5">
+            ${doubleArrowSVG('left')}
+            <span class="text-xs font-bold text-pink-600">All Gifts</span>
+          </button>
+        `;
+        rightSlot.innerHTML = `
+          <button onclick="goToView('favperson')" class="nav-chevron-btn flex items-center gap-1.5">
+            <span class="text-xs font-bold text-pink-600">Continue</span>
+            ${doubleArrowSVG('right')}
+          </button>
+        `;
+      }
+
+      // -----------------------------------------------------------------------
+      // VIEW 5: "MY FAV PERSON" WITH HEART-SHAPED PHOTO CUTOUT
+      // -----------------------------------------------------------------------
+      else if (currentView === 'favperson') {
+        stage.innerHTML = `
+          <div class="page-card flex flex-col items-center justify-center text-center">
+            <div class="flex flex-col md:flex-row items-center justify-center gap-6 sm:gap-10">
+              <h2 class="font-marker text-5xl sm:text-7xl text-rose-500 tracking-wide drop-shadow-sm">
+                ${escapeHTML(appData.favPersonTitle)}
+              </h2>
+
+              <!-- Heart-Shaped Photo Cutout via SVG ClipPath -->
+              <div class="relative w-56 h-52 sm:w-64 sm:h-60 drop-shadow-xl transform rotate-3 hover:rotate-0 transition">
+                <svg viewBox="0 0 200 185" class="w-full h-full">
+                  <defs>
+                    <clipPath id="heart-photo-clip">
+                      <path d="M100 175 C92 167, 15 112, 15 60 C15 27, 42 10, 68 10 C85 10, 95 20, 100 30 C105 20, 115 10, 132 10 C158 10, 185 27, 185 60 C185 112, 108 167, 100 175 Z"/>
+                    </clipPath>
+                  </defs>
+                  <image
+                    href="${escapeHTML(appData.favPersonPhoto)}"
+                    width="200"
+                    height="185"
+                    preserveAspectRatio="xMidYMid slice"
+                    clip-path="url(#heart-photo-clip)"
+                  />
+                  <path
+                    d="M100 175 C92 167, 15 112, 15 60 C15 27, 42 10, 68 10 C85 10, 95 20, 100 30 C105 20, 115 10, 132 10 C158 10, 185 27, 185 60 C185 112, 108 167, 100 175 Z"
+                    fill="none"
+                    stroke="#ff3b6b"
+                    stroke-width="6"
+                  />
+                </svg>
+              </div>
+            </div>
+          </div>
+        `;
+
+        leftSlot.innerHTML = `
+          <button onclick="goToView('hub')" aria-label="Previous page" class="nav-chevron-btn">
+            ${doubleArrowSVG('left')}
+          </button>
+        `;
+        rightSlot.innerHTML = `
+          <button onclick="goToView('polaroids')" aria-label="Next page" class="nav-chevron-btn">
+            ${doubleArrowSVG('right')}
+          </button>
+        `;
+      }
+
+      // -----------------------------------------------------------------------
+      // VIEW 6: "ONLY IF I COULD GO BACK AGAIN" POLAROID COLLAGE
+      // -----------------------------------------------------------------------
+      else if (currentView === 'polaroids') {
+        const rotations = ['-rotate-6', 'rotate-2 border-4 border-pink-400', 'rotate-6'];
+        stage.innerHTML = `
+          <div class="page-card flex flex-col items-center text-center">
+            <h2 class="font-marker text-3xl sm:text-5xl text-rose-500 mb-6 sm:mb-8">
+              ${escapeHTML(appData.polaroidTitle)}
+            </h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 w-full max-w-4xl px-4">
+              ${appData.polaroidPhotos
+                .map(
+                  (item, idx) => `
+                  <div class="polaroid ${rotations[idx % rotations.length]} flex flex-col items-center">
+                    <img
+                      src="${escapeHTML(item.img)}"
+                      alt="Polaroid ${idx + 1}"
+                      onerror="this.src='${makeScrapbookIllustration('Memory', '#fde2e4', '#fad2e1', '🌸')}'"
+                      class="w-full aspect-square object-cover rounded"
+                    />
+                    <p class="mt-3 font-marker text-xl text-slate-700">
+                      ${escapeHTML(item.caption)}
+                    </p>
+                  </div>
+                `
+                )
+                .join('')}
+            </div>
+          </div>
+        `;
+
+        leftSlot.innerHTML = `
+          <button onclick="goToView('favperson')" aria-label="Previous page" class="nav-chevron-btn">
+            ${doubleArrowSVG('left')}
+          </button>
+        `;
+        rightSlot.innerHTML = `
+          <button onclick="goToView('reminder')" aria-label="Next page" class="nav-chevron-btn">
+            ${doubleArrowSVG('right')}
+          </button>
+        `;
+      }
+
+      // -----------------------------------------------------------------------
+      // VIEW 7: FINAL "REMINDER" NOTE CARD + REPLAY OPTION
+      // -----------------------------------------------------------------------
+      else if (currentView === 'reminder') {
+        stage.innerHTML = `
+          <div class="page-card flex flex-col items-center justify-center">
+            <div class="bg-[#fffdf9] w-full max-w-md rounded-3xl p-8 sm:p-10 shadow-2xl border-2 border-pink-100 text-center relative">
+              <p class="text-xs sm:text-sm font-extrabold tracking-widest text-slate-600 uppercase mb-3">
+                ${escapeHTML(appData.reminderTitle)}
+              </p>
+
+              <h2 class="font-marker text-4xl sm:text-5xl text-rose-500 leading-tight my-4">
+                ${nl2br(appData.reminderMessage)}
+              </h2>
+
+              <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+                <button
+                  onclick="goToView('hub')"
+                  class="text-xs sm:text-sm font-bold text-slate-700 underline hover:text-pink-600 px-3 py-1.5"
+                >
+                  back to gifts
+                </button>
+                <button
+                  onclick="goToView('cover')"
+                  class="bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white text-xs sm:text-sm font-bold px-5 py-2 rounded-full shadow transition transform hover:scale-105"
+                >
+                  ↻ Replay from Start
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        leftSlot.innerHTML = `
+          <button onclick="goToView('polaroids')" aria-label="Previous page" class="nav-chevron-btn">
+            ${doubleArrowSVG('left')}
+          </button>
+        `;
+      }
+    }
+
+    function openGift(giftId) {
+      openedGifts.add(giftId);
+      goToView(giftId);
+    }
+
+    function playTrack(idx) {
+      activeTrackIndex = idx;
+      const song = appData.gift4Songs[idx];
+      if (song && song.notes) {
+        playSongArpeggio(song.notes);
+      } else {
+        playSongArpeggio();
+      }
+      renderCurrentView();
+    }
+
+    /**
+     * =========================================================================
+     * 5. LIVE CUSTOMIZATION EDITOR MODAL (TEXT + PHOTO UPLOAD / URL)
+     * =========================================================================
+     */
+    function openEditor() {
+      playPopSound(680);
+      const body = document.getElementById('editor-form-body');
+
+      body.innerHTML = `
+        <!-- Section 1: Cover & Intro Spread -->
+        <div class="bg-pink-50/60 p-4 rounded-2xl border border-pink-100 space-y-3">
+          <h3 class="font-bubble text-base text-pink-600">1. Cover & Scrapbook Spread</h3>
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Cover Line 1</label>
+              <input id="ed-coverTop" type="text" value="${escapeHTML(appData.coverTitleTop)}" class="w-full px-3 py-2 rounded-xl border border-pink-200 bg-white"/>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Cover Line 2</label>
+              <input id="ed-coverMid" type="text" value="${escapeHTML(appData.coverTitleMid)}" class="w-full px-3 py-2 rounded-xl border border-pink-200 bg-white"/>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Cover Line 3</label>
+              <input id="ed-coverBot" type="text" value="${escapeHTML(appData.coverTitleBot)}" class="w-full px-3 py-2 rounded-xl border border-pink-200 bg-white"/>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Spread Title</label>
+              <textarea id="ed-spreadTitle" rows="2" class="w-full px-3 py-2 rounded-xl border border-pink-200 bg-white">${escapeHTML(appData.spreadTitle)}</textarea>
+            </div>
+            ${renderImageField('Spread Photo 1', 'ed-spreadPhoto1', appData.spreadPhoto1)}
+            ${renderImageField('Spread Photo 2', 'ed-spreadPhoto2', appData.spreadPhoto2)}
+          </div>
+        </div>
+
+        <!-- Section 2: Gift #1 Filmstrip -->
+        <div class="bg-amber-50/60 p-4 rounded-2xl border border-amber-100 space-y-3">
+          <h3 class="font-bubble text-base text-amber-700">2. Gift #1 — Filmstrip Memories</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Header Text</label>
+              <input id="ed-gift1Header" type="text" value="${escapeHTML(appData.gift1Header)}" class="w-full px-3 py-2 rounded-xl border border-amber-200 bg-white"/>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Bottom Note</label>
+              <textarea id="ed-gift1Note" rows="2" class="w-full px-3 py-2 rounded-xl border border-amber-200 bg-white">${escapeHTML(appData.gift1Note)}</textarea>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            ${appData.gift1Photos
+              .map((src, i) => renderImageField(`Film Photo ${i + 1}`, `ed-g1p-${i}`, src))
+              .join('')}
+          </div>
+        </div>
+
+        <!-- Section 3: Gift #2 Love Letter -->
+        <div class="bg-rose-50/60 p-4 rounded-2xl border border-rose-100 space-y-3">
+          <h3 class="font-bubble text-base text-rose-600">3. Gift #2 — Love Letter</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Big Left Title</label>
+              <textarea id="ed-gift2LeftTitle" rows="2" class="w-full px-3 py-2 rounded-xl border border-rose-200 bg-white">${escapeHTML(appData.gift2LeftTitle)}</textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Letter Greeting</label>
+              <input id="ed-gift2LetterHeader" type="text" value="${escapeHTML(appData.gift2LetterHeader)}" class="w-full px-3 py-2 rounded-xl border border-rose-200 bg-white"/>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Full Love Letter Message</label>
+            <textarea id="ed-gift2LetterBody" rows="5" class="w-full px-3 py-2 rounded-xl border border-rose-200 bg-white">${escapeHTML(appData.gift2LetterBody)}</textarea>
+          </div>
+        </div>
+
+        <!-- Section 4: Gift #3 Reasons Why -->
+        <div class="bg-sky-50/60 p-4 rounded-2xl border border-sky-100 space-y-3">
+          <h3 class="font-bubble text-base text-sky-700">4. Gift #3 — Reasons Why I Love You</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Heading</label>
+              <input id="ed-gift3Title" type="text" value="${escapeHTML(appData.gift3Title)}" class="w-full px-3 py-2 rounded-xl border border-sky-200 bg-white"/>
+            </div>
+            ${renderImageField('Side Photo', 'ed-gift3Photo', appData.gift3Photo)}
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Reasons (one per line)</label>
+            <textarea id="ed-gift3Reasons" rows="5" class="w-full px-3 py-2 rounded-xl border border-sky-200 bg-white">${escapeHTML(appData.gift3Reasons.join('\n'))}</textarea>
+          </div>
+        </div>
+
+        <!-- Section 5: Gift #4 Songs -->
+        <div class="bg-purple-50/60 p-4 rounded-2xl border border-purple-100 space-y-3">
+          <h3 class="font-bubble text-base text-purple-700">5. Gift #4 — Songs Playlist</h3>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Section Title</label>
+            <input id="ed-gift4Title" type="text" value="${escapeHTML(appData.gift4Title)}" class="w-full px-3 py-2 rounded-xl border border-purple-200 bg-white"/>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${appData.gift4Songs
+              .map(
+                (s, i) => `
+                <div class="bg-white p-3 rounded-xl border border-purple-100 space-y-2">
+                  <span class="text-xs font-bold text-purple-600">Track #${i + 1}</span>
+                  <input id="ed-songTitle-${i}" type="text" value="${escapeHTML(s.title)}" placeholder="Song Title" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs"/>
+                  <input id="ed-songArtist-${i}" type="text" value="${escapeHTML(s.artist)}" placeholder="Subtitle / Artist" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs"/>
+                  ${renderImageField('Cover Image', `ed-songPhoto-${i}`, s.photo)}
+                </div>
+              `
+              )
+              .join('')}
+          </div>
+        </div>
+
+        <!-- Section 6: Final Pages (Fav Person, Polaroids, Reminder) -->
+        <div class="bg-pink-50/60 p-4 rounded-2xl border border-pink-100 space-y-3">
+          <h3 class="font-bubble text-base text-pink-600">6. Final Pages & Reminder</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Heart Cutout Page Title</label>
+              <input id="ed-favPersonTitle" type="text" value="${escapeHTML(appData.favPersonTitle)}" class="w-full px-3 py-2 rounded-xl border border-pink-200 bg-white"/>
+            </div>
+            ${renderImageField('Heart Cutout Photo', 'ed-favPersonPhoto', appData.favPersonPhoto)}
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Polaroid Page Heading</label>
+            <input id="ed-polaroidTitle" type="text" value="${escapeHTML(appData.polaroidTitle)}" class="w-full px-3 py-2 rounded-xl border border-pink-200 bg-white"/>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            ${appData.polaroidPhotos
+              .map(
+                (p, i) => `
+                <div class="bg-white p-2.5 rounded-xl border border-pink-100 space-y-1.5">
+                  <input id="ed-polCap-${i}" type="text" value="${escapeHTML(p.caption)}" placeholder="Caption" class="w-full px-2 py-1 rounded border border-slate-200 text-xs"/>
+                  ${renderImageField(`Polaroid ${i + 1}`, `ed-polImg-${i}`, p.img)}
+                </div>
+              `
+              )
+              .join('')}
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Final Reminder Card Text</label>
+            <textarea id="ed-reminderMessage" rows="2" class="w-full px-3 py-2 rounded-xl border border-pink-200 bg-white">${escapeHTML(appData.reminderMessage)}</textarea>
+          </div>
+        </div>
+      `;
+
+      const modal = document.getElementById('editor-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function renderImageField(label, inputId, currentVal) {
+      return `
+        <div>
+          <label class="block text-[11px] font-bold text-slate-600 mb-1">${label}</label>
+          <div class="flex items-center gap-1.5">
+            <input
+              id="${inputId}"
+              type="text"
+              value="${escapeHTML(currentVal)}"
+              placeholder="Paste image URL..."
+              class="w-full px-2 py-1.5 rounded-lg border border-slate-200 bg-white text-xs truncate"
+            />
+            <label
+              title="Upload photo from device"
+              class="shrink-0 cursor-pointer bg-pink-100 hover:bg-pink-200 text-pink-700 font-bold text-xs px-2.5 py-1.5 rounded-lg transition"
+            >
+              📁
+              <input
+                type="file"
+                accept="image/*"
+                class="hidden"
+                onchange="handleImageUpload(event, '${inputId}')"
+              />
+            </label>
+          </div>
+        </div>
+      `;
+    }
+
+    // Compress uploaded device photos cleanly so they fit in localStorage smoothly
+    function handleImageUpload(event, targetInputId) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement('canvas');
+          const MAX_DIM = 600;
+          let w = img.width;
+          let h = img.height;
+          if (w > MAX_DIM || h > MAX_DIM) {
+            if (w > h) {
+              h = Math.round((h * MAX_DIM) / w);
+              w = MAX_DIM;
+            } else {
+              w = Math.round((w * MAX_DIM) / h);
+              h = MAX_DIM;
+            }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          const inputEl = document.getElementById(targetInputId);
+          if (inputEl) {
+            inputEl.value = compressedDataUrl;
+            showToast('Photo loaded! Click Save & Preview ♥');
+          }
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveEditorChanges() {
+      appData.coverTitleTop = document.getElementById('ed-coverTop').value || 'happy';
+      appData.coverTitleMid = document.getElementById('ed-coverMid').value || 'special';
+      appData.coverTitleBot = document.getElementById('ed-coverBot').value || 'day!';
+
+      appData.spreadTitle = document.getElementById('ed-spreadTitle').value;
+      appData.spreadPhoto1 = document.getElementById('ed-spreadPhoto1').value;
+      appData.spreadPhoto2 = document.getElementById('ed-spreadPhoto2').value;
+
+      appData.gift1Header = document.getElementById('ed-gift1Header').value;
+      appData.gift1Note = document.getElementById('ed-gift1Note').value;
+      appData.gift1Photos = [0, 1, 2, 3].map((i) => document.getElementById(`ed-g1p-${i}`).value);
+
+      appData.gift2LeftTitle = document.getElementById('ed-gift2LeftTitle').value;
+      appData.gift2LetterHeader = document.getElementById('ed-gift2LetterHeader').value;
+      appData.gift2LetterBody = document.getElementById('ed-gift2LetterBody').value;
+
+      appData.gift3Title = document.getElementById('ed-gift3Title').value;
+      appData.gift3Photo = document.getElementById('ed-gift3Photo').value;
+      appData.gift3Reasons = document
+        .getElementById('ed-gift3Reasons')
+        .value.split('\n')
+        .map((r) => r.trim())
+        .filter(Boolean);
+
+      appData.gift4Title = document.getElementById('ed-gift4Title').value;
+      appData.gift4Songs = appData.gift4Songs.map((song, i) => ({
+        ...song,
+        title: document.getElementById(`ed-songTitle-${i}`).value,
+        artist: document.getElementById(`ed-songArtist-${i}`).value,
+        photo: document.getElementById(`ed-songPhoto-${i}`).value
+      }));
+
+      appData.favPersonTitle = document.getElementById('ed-favPersonTitle').value;
+      appData.favPersonPhoto = document.getElementById('ed-favPersonPhoto').value;
+
+      appData.polaroidTitle = document.getElementById('ed-polaroidTitle').value;
+      appData.polaroidPhotos = [0, 1, 2].map((i) => ({
+        caption: document.getElementById(`ed-polCap-${i}`).value,
+        img: document.getElementById(`ed-polImg-${i}`).value
+      }));
+
+      appData.reminderMessage = document.getElementById('ed-reminderMessage').value;
+
+      persistAppData();
+      closeEditor();
+      renderCurrentView();
+      playPopSound(780);
+      showToast('Scrapbook updated & saved! ✨');
+    }
+
+    function resetToDefaultData() {
+      appData = structuredClone(DEFAULT_DATA);
+      persistAppData();
+      closeEditor();
+      renderCurrentView();
+      showToast('Reset to original template!');
+    }
+
+    function closeEditor() {
+      const modal = document.getElementById('editor-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      banner.textContent = msg;
+      banner.classList.remove('opacity-0');
+      banner.classList.add('opacity-100');
+      clearTimeout(banner._timer);
+      banner._timer = setTimeout(() => {
+        banner.classList.remove('opacity-100');
+        banner.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    /**
+     * =========================================================================
+     * 6. KEYBOARD & TOUCH SWIPE NAVIGATION SUPPORT
+     * =========================================================================
+     */
+    const LINEAR_FLOW = ['cover', 'spread', 'hub', 'favperson', 'polaroids', 'reminder'];
+
+    document.addEventListener('keydown', (e) => {
+      if (!document.getElementById('editor-modal').classList.contains('hidden')) return;
+      const idx = LINEAR_FLOW.indexOf(currentView);
+      if (e.key === 'ArrowRight' && idx !== -1 && idx < LINEAR_FLOW.length - 1) {
+        goToView(LINEAR_FLOW[idx + 1]);
+      } else if (e.key === 'ArrowLeft') {
+        if (currentView.startsWith('gift')) {
+          goToView('hub');
+        } else if (idx > 0) {
+          goToView(LINEAR_FLOW[idx - 1]);
+        }
+      }
+    });
+
+    // Initialize App on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderBackgroundStars();
+      renderCurrentView();
+    });
+  </script>
+</body>
+</html>
